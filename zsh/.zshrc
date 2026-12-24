@@ -1,3 +1,5 @@
+# Add deno completions to search path
+if [[ ":$FPATH:" != *":/Users/darioturchi/.zsh/completions:"* ]]; then export FPATH="/Users/darioturchi/.zsh/completions:$FPATH"; fi
 ############################################################
 # 0. Early exit for non-interactive shells
 ############################################################
@@ -108,25 +110,27 @@ fi
 
 
 ############################################################
-# 10. Platform-specific extras
-############################################################
-if [[ "$OSTYPE" == "darwin"* ]]; then
-  # JetBrains Toolbox scripts
-  export PATH="$PATH:$HOME/Library/Application Support/JetBrains/Toolbox/scripts"
-  # opencode
-  export PATH="$HOME/.opencode/bin:$PATH"
-fi
-
-
-############################################################
-# 11. Aliases
+# 10. Aliases
 ############################################################
 [[ -f "$HOME/.zsh_aliases" ]] && source "$HOME/.zsh_aliases"
 
 
 ############################################################
-# 12. Quality-of-life tweaks
+# 11. Quality-of-life tweaks
 ############################################################
 setopt EXTENDED_GLOB
 setopt IGNORE_EOF
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+
+
+# bun completions
+[ -s "/Users/darioturchi/.bun/_bun" ] && source "/Users/darioturchi/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+
+
+. "/Users/darioturchi/.deno/env"
+eval "$(fnm env --use-on-cd --shell zsh)"
